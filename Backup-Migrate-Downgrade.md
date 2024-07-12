@@ -7,7 +7,7 @@ I don't know of any way to downgrade without formatting / factory resetting and 
 2. Use any in-app backup / export / sync  functionality provided by the apps you use. e.g.
     1.  K-9 has 'export settings, 
     2. QKSMS has in-app backup functionality, or you can use SMS Import Export from F-droid for messages, call logs & contacts
-    3. Lawnchair launcher has in-app 
-    4. DAVx5 / ICSx5 /NextCloud NOtes & Sync Client allow synching COntacts, Calendar, Notes, Tasks, and files / documents / photos
+    3. Lawnchair launcher has in-app backup
+    4. DAVx5 / ICSx5 /NextCloud NOtes & Sync Client allow synching Contacts, Calendar, Notes, Tasks, and files / documents / photos
 
-Then flash the ~old~ new ROM using `adb sideload` without formatting your data partition: if you are lucky, the older version ***may*** work, but probably you will have to format, reboot and complete first time setup, then restore whatever you need from the backups, exports & syncs you made.
+Then flash the new ROM using `adb sideload` without formatting your data partition: if you are lucky, the older version ***may*** work, but probably you will have to format, reboot and complete first time setup, then restore whatever you need from the backups, exports & syncs you made.
