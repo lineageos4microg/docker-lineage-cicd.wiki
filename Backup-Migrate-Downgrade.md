@@ -10,4 +10,4 @@ I don't know of any way to downgrade without formatting / factory resetting and 
     3. Lawnchair launcher has in-app backup
     4. DAVx5 / ICSx5 /NextCloud NOtes & Sync Client allow synching Contacts, Calendar, Notes, Tasks, and files / documents / photos
 
-Then flash the new ROM using `adb sideload` without formatting your data partition (unless the instrcutions yiu are following say that you need to format / factory reset. In that case, follow the instructions). If you are lucky, the older version ***may*** work, but probably you will have to format, reboot and complete first time setup, then restore whatever you need from the backups, exports & syncs you made.
+Then flash the new ROM using `adb sideload` without formatting your data partition (unless the instructions you are following say that you need to format / factory reset. In that case, follow the instructions). If you are lucky, the older version ***may*** work, but probably you will have to format, reboot and complete first time setup, then restore whatever you need from the backups, exports & syncs you made.
