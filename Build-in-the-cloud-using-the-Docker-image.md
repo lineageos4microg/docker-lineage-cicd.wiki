@@ -1,4 +1,34 @@
-This is the script I used to set up a 'virgin' cloud server
+
+<details><summary>This is the script I used to set up a 'virgin' cloud server</summary>
+
+[`Docker-setup.sh`](https://codeberg.org/petefoths-projects/unofficial-l4m-builds/raw/branch/main/src/Docker-setup.sh)
+
+```
+#!/bin/sh
+
+mkdir -p \
+/srv/src \
+/srv/local_manifests \
+/srv/userscripts \
+/srv/zips \
+/srv/logs \
+/srv/ccache \
+/srv/keys
+
+curl -fsSL https://get.docker.com -o get-docker.sh
+
+sh get-docker.sh
+
+apt-get update
+apt-get upgrade
+
+apt install git unzip sshpass
+```
+
+</details>
+
+<details><summary>This is the script I used to set up the server and run a docker build</summary>
+
 ```
 # Information from <https://github.com/lineageos4microg/docker-lineage-cicd
 
@@ -45,7 +75,6 @@ sudo docker run \
   -e "BRANCH_NAME=lineage-17.1" \
   -e "DEVICE_LIST=z3c,suzuran,lilac" \
   -e "SIGNATURE_SPOOFING=restricted" \
-  -e "CUSTOM_PACKAGES=GmsCore GsfProxy FakeStore MozillaNlpBackend NominatimNlpBackend com.google.android.maps.jar FDroid FDroidPrivilegedExtension " \
   -e "INCLUDE_PROPRIETARY=false" \
   -e "CCACHE_SIZE=200G" \
   -v "/srv/l/src:/srv/src" \
@@ -56,9 +85,6 @@ sudo docker run \
   -v "/srv/l/manifests:/srv/local_manifests" \
   lineageos4microg/docker-lineage-cicd
 
-  # removed `-e "LC_ALL=C" \` cos I don't think we need it
+  ```
 
-  # For each built device, ftp the built `zip` (and `.img` if any) to  AHF
-
- 
-```
+</details>
