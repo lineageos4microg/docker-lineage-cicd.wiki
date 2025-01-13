@@ -115,6 +115,9 @@ And when starting the build, set the `CUSTOM_PACKAGES` variable to a list of app
 
 #### Signature spoofing
 
+**_This information is out-of-date now that upstream LineageOS allows signature spoofing. It will be update when time allows - see [this issue](https://github.com/lineageos4microg/docker-lineage-cicd/issues/730)_**
+
+
 For LineageOS versions 18.1, 19.1, 20.0 and 21.0, built-in support for
 signature spoofing has been added. This specifically only allows microG to
 spoof its signature; no other apps are allowed to do so. If this is fine, the
