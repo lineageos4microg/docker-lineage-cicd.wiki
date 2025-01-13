@@ -274,7 +274,7 @@ When `LOCAL_MIRROR` is `true`:
 
 **_These examples are very old, and will be updated when time allows - see [Issue #729](https://github.com/lineageos4microg/docker-lineage-cicd/issues/729)_**
 
-### Build for river (lineage-18.1, officially supported), test keys, no patches
+_**Build for river (lineage-18.1, officially supported), test keys, no patches**_
 
 ```sh
 docker run \
@@ -287,7 +287,7 @@ docker run \
     lineageos4microg/docker-lineage-cicd
 ```
 
-### Build for bacon (lineage-17.1, officially supported), custom keys, restricted signature spoofing with integrated microG and FDroid
+_**Build for bacon (lineage-17.1, officially supported), custom keys, restricted signature spoofing with integrated microG and FDroid**_
 
 ```sh
 docker run \
@@ -313,7 +313,7 @@ The microG and FDroid packages are not present in the LineageOS repositories,
 and must be provided e.g. through [android_vendor_partner_gms][android_vendor_partner_gms].
 
 
-### Build for four devices on lineage-17.1 and lineage-18.1 (officially supported), custom keys, restricted signature spoofing with integrated microG and FDroid, custom OTA server
+_**Build for four devices on lineage-17.1 and lineage-18.1 (officially supported), custom keys, restricted signature spoofing with integrated microG and FDroid, custom OTA server**_
 
 ```sh
 docker run \
@@ -333,7 +333,7 @@ docker run \
     lineageos4microg/docker-lineage-cicd
 ```
 
-### Build for a6000 (not officially supported), custom keys, restricted signature spoofing with integrated microG and FDroid
+_**Build for a6000 (not officially supported), custom keys, restricted signature spoofing with integrated microG and FDroid**_
 
 As there is no official support for this device, we first have to include the
 sources in the source tree through an XML in the `/home/user/manifests` folder;
