@@ -16,20 +16,20 @@ or a manual set up of a Virtual Machine.
 ## How do I install Docker?
 
 The official Docker guides are well-written:
- * Linux ([Ubuntu][docker-ubuntu], [Debian][docker-debian],
-    [CentOS][docker-centos] and [Fedora][docker-fedora] are officially
+ * Linux ([Ubuntu](https://docs.docker.com/engine/install/ubuntu/), [Debian](https://docs.docker.com/engine/install/debian/),
+    [CentOS](https://docs.docker.com/engine/install/centos/) and [Fedora](https://docs.docker.com/engine/install/fedora/) are officially
     supported)
- * [Windows 10/Windows Server 2016 64bit][docker-win]
- * [Mac OS El Capitan 10.11 or newer][docker-mac]
+ * [Windows 10/Windows Server 2016 64bit](https://docs.docker.com/desktop/install/windows-install/)
+ * [Mac OS El Capitan 10.11 or newer](https://docs.docker.com/desktop/install/mac-install/)
 
 Life is considerably easier if you setup Docker to allow execution by non-root users: see ['Run the Docker daemon as a non-root user'](https://docs.docker.com/engine/security/rootless/)
 
 If your Windows or Mac system doesn't satisfy the requirements (or if you have
-Oracle VirtualBox installed, you can use [Docker Toolbox][docker-toolbox].
+Oracle VirtualBox installed, you can use [Docker Toolbox](https://docs.docker.com/desktop/).
 Docker Toolbox is not described in this guide, but it should be very similar to
 the standard Docker installation.
 
-Once you can run the [`hello-world` image][docker-helloworld] you're ready to
+Once you can run the [`hello-world` image](https://docs.docker.com/get-started/#test-docker-installation) you're ready to
 start!
 
 ## What does Docker build
@@ -68,7 +68,7 @@ TL;DR - go to the [Examples](#examples)
 The two fundamental settings are:
 
  * `BRANCH_NAME (lineage-16.0)`: LineageOS branch, see the branch list
-    [here][los-branches] (multiple comma-separated branches can be specified)
+    [here](https://github.com/LineageOS/android/branches) (multiple comma-separated branches can be specified)
  * `DEVICE_LIST`: comma-separated list of devices to build
 
 Running a build with only these two set will create a ZIP file almost identical
@@ -83,7 +83,7 @@ To include microG (or possibly the actual Google Mobile Services) in your build,
 LineageOS expects certain Makefiles in `vendor/partner_gms` and variable
 `WITH_GMS` set to `true`.
 
-[This][android_vendor_partner_gms] repo contains the common packages included for
+[This](https://github.com/lineageos4microg/android_vendor_partner_gms) repo contains the common packages included for
 official lineageos4microg builds. To include it in your build, create an XML
 (the name is irrelevant, as long as it ends with `.xml`) in the
 `/home/user/manifests` folder with this content:
@@ -98,7 +98,7 @@ official lineageos4microg builds. To include it in your build, create an XML
 #### Additional custom apps
 
 If you wish to add other apps to your ROM, you can include a repository with
-source code or prebuilt APKs. For prebuilt apks, see the [android_vendor_partner_gms][android_vendor_partner_gms]
+source code or prebuilt APKs. For prebuilt apks, see the [android_vendor_partner_gms](https://github.com/lineageos4microg/android_vendor_partner_gms)
 repository for examples on how the `Android.mk` file should look like.
 
 Include the repo with another manifest file like this:
@@ -124,9 +124,9 @@ spoof its signature; no other apps are allowed to do so. If this is fine, the
 `SIGNATURE_SPOOFING` environment variable may be left unset (defaulting to
 `no`).
 
-If not, two custom [signature spoofing patches][signature-spoofing] are
+If not, two custom [signature spoofing patches](https://github.com/microg/GmsCore/wiki/Signature-Spoofing) are
 provided:
- * "Original" [patches][signature-spoofing-patches]
+ * "Original" [patches](https://github.com/lineageos4microg/docker-lineage-cicd/tree/master/src/signature_spoofing_patches)
  * Restricted patches
 
 With the "original" patch the FAKE_SIGNATURE permission can be granted to any
@@ -150,7 +150,7 @@ FAKE_SIGNATURE permission must be included in the build as system apps
 
 These patches are currently disabled for LineageOS 21 entirely. If you have an
 use case which requires the use of custom patches on 21,
-[please open an issue][issue-tracker].
+[please open an issue](https://github.com/lineageos4microg/docker-lineage-cicd/issues).
 
 #### Proprietary files
 
@@ -158,10 +158,10 @@ Some proprietary files are needed to create a LineageOS build, but they're not
 included in the LineageOS repo for legal reasons. You can obtain these blobs in
 three ways:
 
- * by [pulling them from a running LineageOS][blobs-pull]
- * by [extracting them from a LineageOS ZIP][blobs-extract]
- * by downloading them from TheMuppets [GitHub][blobs-themuppets] and
-   [GitLab][blobs-the-muppets] repositories (unofficial)
+ * by [pulling them from a running LineageOS](https://wiki.lineageos.org/devices/bacon/build#extract-proprietary-blobs)
+ * by [extracting them from a LineageOS ZIP](https://wiki.lineageos.org/extracting_blobs_from_zips.html)
+ * by downloading them from TheMuppets [GitHub](https://github.com/TheMuppets/manifests) and
+   [GitLab](https://gitlab.com/the-muppets/manifest) repositories (unofficial)
 
 The third way is the easiest one and is enabled by default; if you're OK with
 that just move on, otherwise set `INCLUDE_PROPRIETARY (true)` to `false` and
@@ -170,10 +170,10 @@ manually provide the blobs (not explained in this guide).
 #### Over the Air updates
 
 To enable OTA for you builds, you need to run a server that speaks the protocol
-understood by the [LineageOS updater app][updater] and provide the URL to this
+understood by the [LineageOS updater app](https://github.com/LineageOS/android_packages_apps_Updater) and provide the URL to this
 server as `OTA_URL` variable for the build.
 
-One implementation is [LineageOTA][lineageota], which is also available as Docker
+One implementation is [LineageOTA](https://github.com/julianxhokaxhiu/LineageOTA), which is also available as Docker
 image. Follow these steps to prepare your builds for OTA:
 
 * Run the Docker image `julianxhokaxhiu/lineageota`
@@ -247,7 +247,7 @@ Other useful settings are:
    Positive values greater than 0 are allowed.
 
 The full list of settings, including the less interesting ones not mentioned in
-this guide, can be found in the [Dockerfile][dockerfile].
+this guide, can be found in the [Dockerfile](https://github.com/lineageos4microg/docker-lineage-cicd/blob/master/Dockerfile).
 
 ## Volumes
 
@@ -313,7 +313,7 @@ new set will be generated before starting the build (and will be used for every
 subsequent build).
 
 The microG and FDroid packages are not present in the LineageOS repositories,
-and must be provided e.g. through [android_vendor_partner_gms][android_vendor_partner_gms].
+and must be provided e.g. through [android_vendor_partner_gms](https://github.com/lineageos4microg/android_vendor_partner_gms).
 
 
 _**Build for four devices on lineage-17.1 and lineage-18.1 (officially supported), custom keys, restricted signature spoofing with integrated microG and FDroid, custom OTA server**_
@@ -340,7 +340,7 @@ _**Build for a6000 (not officially supported), custom keys, restricted signature
 
 As there is no official support for this device, we first have to include the
 sources in the source tree through an XML in the `/home/user/manifests` folder;
-from [this][a6000-xda] thread we get the links of:
+from [this](https://xdaforums.com/t/eol-rom-8-1-0_r43-f2fs-lineageos-15-1-arm-stable-final-android-go.3733747/) thread we get the links of:
 
  * Device tree: https://github.com/dev-harsh1998/android_device_lenovo_a6000
  * Common Tree: https://github.com/dev-harsh1998/android_device_lenovo_msm8916-common
@@ -348,8 +348,8 @@ from [this][a6000-xda] thread we get the links of:
  * Vendor blobs: https://github.com/dev-harsh1998/proprietary-vendor_lenovo
 
 Then, with the help of lineage.dependencies from the
-[device tree][a6000-device-tree-deps] and the
-[common tree][a6000-common-tree-deps] we create an XML
+[device tree](https://github.com/dev-harsh1998/android_device_lenovo_a6000/blob/lineage-15.1/lineage.dependencies) and the
+[common tree](https://github.com/dev-harsh1998/android_device_lenovo_msm8916-common) we create an XML
 `/home/user/manifests/a6000.xml` with this content:
 
 ```xml
