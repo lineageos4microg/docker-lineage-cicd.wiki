@@ -34,7 +34,7 @@ Docker will produce the following files in the `zips` directory:
 Docker can build the following ROMs (See [Examples](#examples) for more details)
 - LineageOS for microG: set `WITH_GMS=true` and use a local manifest pointing to the `android_vendor_partner_gms` repository
 - 'Plain' LineageOS: set `WITH_GMS=false`
-- [IodéOS](https://iode.tech/) use the Docker image with the tag `:pf-build-iodeOS`
+- [IodéOS](https://iode.tech/): use the Docker image with the tag `:pf-build-iodeOS` and IodéOS branch names (see https://gitlab.iode.tech/os/public/manifests/android/-/branches).
 
 ## How can I build LineageOS?
 
@@ -98,16 +98,15 @@ And when starting the build, set the `CUSTOM_PACKAGES` variable to a list of app
 
 #### Signature spoofing
 
-Please read [this post in the microG `GmsCore`](https://github.com/microg/GmsCore/wiki/Signature-Spoofing) wiki for an explanation of Signature spoofing. Until February 2025, official LineageOS ROMs did not support signature spoofing. Before then LineageOS had refused requests to support sgnature spoofing, [because]( https://review.lineageos.org/q/topic:%22microg-eval%22)
+Please read [this post in the microG `GmsCore` wiki](https://github.com/microg/GmsCore/wiki/Signature-Spoofing) for an explanation of Signature spoofing. Until February 2025, official LineageOS ROMs did not support signature spoofing. Before then LineageOS had refused requests to support sgnature spoofing, [because]( https://review.lineageos.org/q/topic:%22microg-eval%22)
 
 > it isn't our place to lie about security features.
 
-For LineageOS for microG to work, we had to patch the LineageOS source code to allow microG GmsCore to spoof the existence of the official Play Services to applications calling Google APIs. The `SIGNATURE_SPOOFING` environment variable was used when building our ROMs, so the correct patches could be appliead to the LineageOS sources.
+For LineageOS for microG to work, we had to patch the LineageOS source code to allow microG GmsCore to spoof the existence of the official Play Services to applications calling Google APIs. The `SIGNATURE_SPOOFING` environment variable was used when building our ROMs, so that the correct patches could be applied to the LineageOS sources.
 
-In February 2025  LineageOS added support for signature spoofing in LineageOS versions 18.1, 19.1, 20.0 and 21.0. This specifically only allows microG to
-spoof its signature; no other apps are allowed to do so. This 'restricted' signature spoofing is enough for LineageOS for microG builds to work, so we did not create patches for the lineage-22.1, and the patches for earlier versions are not used, not maintained, and - since Google made changes to the signature checking code in December 2024 - will probably no longer work.
+In February 2025, LineageOS [added support for signature spoofing in LineageOS versions 18.1, 19.1, 20.0 and 21.0](https://review.lineageos.org/q/topic:%22microg-eval%22). This support  only allows microG to spoof its signature; no other apps are allowed to do so. This 'restricted' signature spoofing is enough for LineageOS for microG builds to work, so we did not create patches for the lineage-22.1, and the patches for earlier versions are not used, not maintained, and - since Google made changes to the signature checking code in December 2024 - will probably no longer work.
 
-If anyone wanted to try to use the patches, the following information, now out of date, may be useful
+If anyone wanted to try to use the patches, the following information, now out of date, may be useful:
 
 -------------------------------
 
@@ -153,9 +152,9 @@ Some proprietary binary files are needed to create a LineageOS build: these are 
 - have to be extracted from the device-specific software and firmware shipped by the manufacturer
 - are often referred to as 'blobs'
 
-The extraction process is complicated and error prone. The easiest way to include them in builds of devices that are - or have been - officially supported ny LineageOS, is to use the versions which are stored in  TheMuppets [GitHub](https://github.com/TheMuppets/manifests) and [GitLab](https://gitlab.com/the-muppets/manifest) repositories. These repositories are used in our builds and in official LineageOS builds, but are not included in the LineageOS repo for legal reasons.
+The extraction process is complicated and error prone. The easiest way to include them in builds of devices that are - or have been - officially supported by LineageOS, is to use the versions which are stored in  TheMuppets [GitHub](https://github.com/TheMuppets/manifests) and [GitLab](https://gitlab.com/the-muppets/manifest) repositories. These repositories are used in our builds and in official LineageOS builds, but are not included in the LineageOS repositories for legal reasons.
 
-Using `TheMuppets` repos is easy, and is enabled by default: the `INCLUDE_PROPRIETARY` variable is [set 'true' in the Dockerfile](https://github.com/lineageos4microg/docker-lineage-cicd/blob/3ede8974b67a23e849c0ea2f76a0e7721711b743/Dockerfile#L57-L59)
+Using `TheMuppets` repositories is easy, and is enabled by default: the `INCLUDE_PROPRIETARY` variable is [set 'true' in the Dockerfile](https://github.com/lineageos4microg/docker-lineage-cicd/blob/3ede8974b67a23e849c0ea2f76a0e7721711b743/Dockerfile#L57-L59)
 
 If you want to try extracting them yourself - perhaps to build for a device not supported by LineageOS - then LineageOS provide documentation on
  * [pulling them from a running LineageOS](https://wiki.lineageos.org/devices/bacon/build#extract-proprietary-blobs)
@@ -221,7 +220,7 @@ Other useful settings are:
     ccache
  * `RELEASE_TYPE (UNOFFICIAL)`: change the release type of your builds
  * `BUILD_TYPE (userdebug)`: type of your builds, see [Android docs](https://source.android.com/docs/setup/build/building#choose-a-target)
- * `BUILD_OVERLAY (false)`: normally each build is done on the source tree, then the tree is cleaned with `mka clean`. If you want to be sure that each build is isolated from the others, set `BUILD_OVERLAY` to `true` (longer build time). Requires `--cap-add=SYS_ADMIN`. (As the time of writing 27 January 2025) this setting does not work: setting `BUILD_OVERLAY=true` will cause the build to fail with an error message
+ * `BUILD_OVERLAY (false)`: normally each build is done on the source tree, then the tree is cleaned with `mka clean`. If you want to be sure that each build is isolated from the others, set `BUILD_OVERLAY` to `true` (longer build time). Requires `--cap-add=SYS_ADMIN`. (As the time of writing -  27 January 2025 - this setting does not work: setting `BUILD_OVERLAY=true` will cause the build to fail with an error message).
  * `LOCAL_MIRROR (false)`: change this to `true` if you want to create a local mirror of the LineageOS source (> 200 GB)
  * `CRONTAB_TIME (now)`: instead of building immediately and exit, build at the specified time (uses standard cron format)
  * `ZIP_SUBDIR (true)`: Move the resulting zips to $ZIP_DIR/$codename instead of $ZIP_DIR/
@@ -311,7 +310,7 @@ docker run \
 
 #### IodéOS
 - as for LineageOS, but use the `:pf-build-iodeOS` tag
-- use the IodéOS branches (see https://gitlab.iode.tech/os/public/manifests/android/-/branches). `v5` is Android 14 / LineageOS 21.0. (At the time of writing _ January 2025 - that is the latest official branch of IodéOS)
+- use the IodéOS branches (see https://gitlab.iode.tech/os/public/manifests/android/-/branches). `v5` is Android 14 / LineageOS 21.0. (At the time of writing - January 2025 - that is the latest official branch of IodéOS)
 - this example uses `/home/user/iode` for the `src` volume, but as noted above, any directory can be used
 - building with `WITH_GMS=false` (the default) is usually fine: `WITH_GMS` is not needed to pull in the microG, F-Droid and other components, as they are included in the IodéOS sources and manifests. Some devices use `WITH_GMS` to change the amount of space reserved for different partitions (see e.g. [here](https://github.com/LineageOS/android_device_motorola_eqs/blob/0b9b355598d3b34273647c0f4fe1fd6b8eb50b72/BoardConfig.mk#L37-L41) or [here](https://github.com/LineageOS/android_device_google_bonito/blob/bed5bcb421a8492b622ddf3b98a8c0e4b27b9473/BoardConfigLineage.mk#L36-L38)). If your build fails with e.g. errors in partition sizes, setting `WITH_GMS=true` may allow it to succeed
 - this will pick up the vendor blobs from `TheMuppets` because the default value for `INCLUDE_PROPRIETARY` is `true`
@@ -329,7 +328,7 @@ docker run \
 - local manifest pointing to
     - device and kernel sources, as they are not in the `LineageOS` repositories
     - proprietary vendor blobs, as they are not in the `TheMuppets` repositories
-    - This example picks up everything needed to build the Sony Xperia devices based on the `Yoshino` platform (XZ1, Xperia XZ1 Compact and Xperia XZ Premium.), from the repos used to make unofficial LineageOS builds for these devices. At the time of writing (January 2025) Android 14 / `lineage-21.0` is the latest branch available in those repos
+    - this example picks up everything needed to build the Sony Xperia devices based on the `Yoshino` platform (XZ1 `poplar` & `poplar_dsds`, XZ1 Compact `lilac`, XZ Premium `maple` & `maple_dsds`), from the repos used to make unofficial LineageOS builds for these devices. At the time of writing (January 2025) Android 14 / `lineage-21.0` is the latest branch available in those repos
 ```xml
 
 <?xml version="1.0" encoding="UTF-8"?>
@@ -375,7 +374,7 @@ docker run \
 ```
 #### LineageOS
 - same local manifest for device and kernel sources and proprietary vendor blobs
-- as for official devices (`WITH_GMS=false`, ***no***local manifest pointing to the `android_vendor_partner_gms` repository)
+- as for official devices (`WITH_GMS=false`, ***no*** local manifest pointing to the `android_vendor_partner_gms` repository)
 - `INCLUDE_PROPRIETARY=false` - get the vendor blobs from the repos specified in the manifest
 
 ```sh
@@ -393,7 +392,7 @@ docker run \
 
 #### IodéOS
 - same local manifest for device and kernel sources and proprietary vendor blobs
-- as for official devices (`WITH_GMS=false`, ***no***local manifest pointing to the `android_vendor_partner_gms` repositor,yIodéOS branches, use the `:pf-build-iodeOS` tag)
+- as for official devices (`WITH_GMS=false`, ***no*** local manifest pointing to the `android_vendor_partner_gms` repository, IodéOS branch names, use the `:pf-build-iodeOS` tag)
 - `INCLUDE_PROPRIETARY=false` - get the vendor blobs from the repos specified in the manifest
 
 ```sh
