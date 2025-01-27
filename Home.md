@@ -4,14 +4,9 @@ Welcome to the docker-lineage-cicd wiki!
 
 ## Why Docker?
 
-A fair number of dependencies is needed to build LineageOS, plus a Linux system
-(and a discrete knowledge of it). With Docker we give you a minimal Linux build
-system with all the tools and scripts already integrated, easing considerably
-the creation of your own LineageOS build.
+A fair number of dependencies is needed to build LineageOS, plus a Linux system (and a discrete knowledge of it). With Docker we give you a minimal Linux build system with all the tools and scripts already integrated, easing considerably the creation of your own LineageOS build.
 
-Moreover Docker runs also on Microsoft Windows and Mac OS, which means that
-LineageOS can be built on such platforms without requiring a dual boot system
-or a manual set up of a Virtual Machine.
+Moreover Docker runs also on Microsoft Windows and Mac OS, which means that LineageOS can be built on such platforms without requiring a dual boot system or a manual set up of a Virtual Machine.
 
 ## How do I install Docker?
 
@@ -24,13 +19,9 @@ The official Docker guides are well-written:
 
 Life is considerably easier if you setup Docker to allow execution by non-root users: see ['Run the Docker daemon as a non-root user'](https://docs.docker.com/engine/security/rootless/)
 
-If your Windows or Mac system doesn't satisfy the requirements (or if you have
-Oracle VirtualBox installed, you can use [Docker Toolbox](https://docs.docker.com/desktop/).
-Docker Toolbox is not described in this guide, but it should be very similar to
-the standard Docker installation.
+If your Windows or Mac system doesn't satisfy the requirements (or if you have Oracle VirtualBox installed, you can use [Docker Toolbox](https://docs.docker.com/desktop/). Docker Toolbox is not described in this guide, but it should be very similar to the standard Docker installation.
 
-Once you can run the [`hello-world` image](https://docs.docker.com/get-started/#test-docker-installation) you're ready to
-start!
+Once you can run the [`hello-world` image](https://docs.docker.com/get-started/#test-docker-installation) you're ready to start!
 
 ## What does Docker build
 
@@ -61,9 +52,7 @@ The requirements for building LineageOS for MicroG are roughly the same as for [
 - A decent internet connection and reliable electricity. :)
 - Some familiarity with basic Android operation and terminology. It may be useful to know some basic command line concepts such as cd, which stands for “change directory”, the concept of directory hierarchies, and that in Linux they are separated by /, etc.
 
-This Docker image contains a great number of settings, to allow you to fully
-customize your LineageOS build. Here you can find all of them, with the default
-values between the brackets.
+This Docker image contains a great number of settings, to allow you to fully customize your LineageOS build. Here you can find all of them, with the default values between the brackets.
 
 TL;DR - go to the [Examples](#examples)
 
@@ -75,22 +64,15 @@ The two fundamental settings are:
     [here](https://github.com/LineageOS/android/branches) (multiple comma-separated branches can be specified)
  * `DEVICE_LIST`: comma-separated list of devices to build
 
-Running a build with only these two set will create a ZIP file almost identical
-to the LineageOS official builds, just signed with the test keys.
+Running a build with only these two set will create a ZIP file almost identical to the LineageOS official builds, just signed with the test keys.
 
-When multiple branches are selected, use `DEVICE_LIST_<BRANCH_NAME>` to specify
-the list of devices for each specific branch (see [the examples](#examples)).
+When multiple branches are selected, use `DEVICE_LIST_<BRANCH_NAME>` to specify the list of devices for each specific branch (see [the examples](#examples)).
 
 #### GMS / microG
 
-To include microG (or possibly the actual Google Mobile Services) in your build,
-LineageOS expects certain Makefiles in `vendor/partner_gms` and variable
-`WITH_GMS` set to `true`.
+To include microG (or possibly the actual Google Mobile Services) in your build, LineageOS expects certain Makefiles in `vendor/partner_gms` and variable `WITH_GMS` set to `true`.
 
-[This](https://github.com/lineageos4microg/android_vendor_partner_gms) repo contains the common packages included for
-official lineageos4microg builds. To include it in your build, create an XML
-(the name is irrelevant, as long as it ends with `.xml`) in the
-`/home/user/manifests` folder with this content:
+[This](https://github.com/lineageos4microg/android_vendor_partner_gms) repo contains the common packages included for official lineageos4microg builds. To include it in your build, create an XML (the name is irrelevant, as long as it ends with `.xml`) in the `/home/user/manifests` folder with this content:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -101,9 +83,7 @@ official lineageos4microg builds. To include it in your build, create an XML
 
 #### Additional custom apps
 
-If you wish to add other apps to your ROM, you can include a repository with
-source code or prebuilt APKs. For prebuilt apks, see the [android_vendor_partner_gms](https://github.com/lineageos4microg/android_vendor_partner_gms)
-repository for examples on how the `Android.mk` file should look like.
+If you wish to add other apps to your ROM, you can include a repository with source code or prebuilt APKs. For prebuilt apks, see the [android_vendor_partner_gms](https://github.com/lineageos4microg/android_vendor_partner_gms) repository for examples on how the `Android.mk` file should look like.
 
 Include the repo with another manifest file like this:
 
@@ -114,8 +94,7 @@ Include the repo with another manifest file like this:
 </manifest>
 ```
 
-And when starting the build, set the `CUSTOM_PACKAGES` variable to a list of app names
-(defined by `LOCAL_MODULE` in `Android.mk`) separated by spaces.
+And when starting the build, set the `CUSTOM_PACKAGES` variable to a list of app names (defined by `LOCAL_MODULE` in `Android.mk`) separated by spaces.
 
 #### Signature spoofing
 
@@ -158,27 +137,20 @@ use case which requires the use of custom patches on 21,
 
 #### Proprietary files
 
-Some proprietary files are needed to create a LineageOS build, but they're not
-included in the LineageOS repo for legal reasons. You can obtain these blobs in
-three ways:
+Some proprietary files are needed to create a LineageOS build, but they're not included in the LineageOS repo for legal reasons. You can obtain these blobs in three ways:
 
  * by [pulling them from a running LineageOS](https://wiki.lineageos.org/devices/bacon/build#extract-proprietary-blobs)
  * by [extracting them from a LineageOS ZIP](https://wiki.lineageos.org/extracting_blobs_from_zips.html)
  * by downloading them from TheMuppets [GitHub](https://github.com/TheMuppets/manifests) and
    [GitLab](https://gitlab.com/the-muppets/manifest) repositories (unofficial)
 
-The third way is the easiest one and is enabled by default; if you're OK with
-that just move on, otherwise set `INCLUDE_PROPRIETARY (true)` to `false` and
-manually provide the blobs (not explained in this guide).
+The third way is the easiest one and is enabled by default; if you're OK with that just move on, otherwise set `INCLUDE_PROPRIETARY (true)` to `false` and manually provide the blobs (not explained in this guide).
 
 #### Over the Air updates
 
-To enable OTA for you builds, you need to run a server that speaks the protocol
-understood by the [LineageOS updater app](https://github.com/LineageOS/android_packages_apps_Updater) and provide the URL to this
-server as `OTA_URL` variable for the build.
+To enable OTA for you builds, you need to run a server that speaks the protocol understood by the [LineageOS updater app](https://github.com/LineageOS/android_packages_apps_Updater) and provide the URL to this server as `OTA_URL` variable for the build.
 
-One implementation is [LineageOTA](https://github.com/julianxhokaxhiu/LineageOTA), which is also available as Docker
-image. Follow these steps to prepare your builds for OTA:
+One implementation is [LineageOTA](https://github.com/julianxhokaxhiu/LineageOTA), which is also available as Docker image. Follow these steps to prepare your builds for OTA:
 
 * Run the Docker image `julianxhokaxhiu/lineageota`
   * Port 80 exposed to the internet (might want to add an HTTPS reverse proxy)
@@ -188,13 +160,11 @@ image. Follow these steps to prepare your builds for OTA:
   * `ZIP_SUBDIR` to `false`
   * `OTA_URL` to the address of the OTA server, with `/api` appended
 
-If you don't setup a OTA server you won't be able to update the device from the
-updater app (but you can still update it manually with the recovery of course).
+If you don't setup a OTA server you won't be able to update the device from the updater app (but you can still update it manually with the recovery of course).
 
 #### Signing
 
-By default, builds are signed with the Android test keys. If you want to sign
-your builds with your own keys (**highly recommended**):
+By default, builds are signed with the Android test keys. If you want to sign your builds with your own keys (**highly recommended**):
 
  * `SIGN_BUILDS (false)`: set to `true` to sign the builds with the keys
     contained in `/srv/keys`; if no keys are present, a new set will be generated
@@ -250,13 +220,11 @@ Other useful settings are:
  * `RETRY_FETCHES`: Set the number of retries for the fetch during `repo sync`. By default, this value is unset (default `repo sync` retry behavior).
    Positive values greater than 0 are allowed.
 
-The full list of settings, including the less interesting ones not mentioned in
-this guide, can be found in the [Dockerfile](https://github.com/lineageos4microg/docker-lineage-cicd/blob/master/Dockerfile).
+The full list of settings, including the less interesting ones not mentioned in this guide, can be found in the [Dockerfile](https://github.com/lineageos4microg/docker-lineage-cicd/blob/master/Dockerfile).
 
 ## Volumes
 
-You also have to provide Docker some volumes, where it'll store the source, the
-resulting builds, the cache and so on. The volumes are:
+You also have to provide Docker some volumes, where it'll store the source, the resulting builds, the cache and so on. The volumes are:
 
  * `/srv/src`, for the LineageOS sources
  * `/srv/zips`, for the output builds
@@ -311,7 +279,9 @@ docker run \
     lineageos4microg/docker-lineage-cicd
 ```
 - to build for more than one device, add the device names, separated by commas, to the `DEVICE_LIST` line e.g.
-`    -e "DEVICE_LIST=pdx215,pdx234,pdx237" \`
+```
+    -e "DEVICE_LIST=pdx215,pdx234,pdx237" \
+```
 
 #### LineageOS
 - as for LineageOS for microG except
