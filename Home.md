@@ -283,7 +283,7 @@ These volumes do not need to be in the same directory tree: you specify the dire
 
 All these examples use the directory `/home/user/work` as the base directory for the volumes. Amend the commands as required to fit your working setup.
 
-### Build for an officially supported device
+### Build for a device officially supported by LineageOS
 
 #### LineageOS for microG
 - building the `lineage-22.1` branch - see https://github.com/LineageOS/android/branches for possible options
@@ -332,7 +332,7 @@ docker run \
 
 #### IodéOS
 - as for LineageOS, but use the `:pf-build-iodeOS` tag
-- use the IodéOS branches (see https://gitlab.iode.tech/os/public/manifests/android/-/branches)
+- use the IodéOS branches (see https://gitlab.iode.tech/os/public/manifests/android/-/branches). `v5` is Android 14 / LineageOS 21.0. (At the time of writing _ January 2025 - that is the latest official branch of IodéOS)
 - this example uses `/home/user/iode` for the `src` volume, but as noted above, any directory can be used
 - building with `WITH_GMS=false` (the default) is usually fine: `WITH_GMS` is not needed to pull in the microG, F-Droid and other components, as they are included in the IodéOS sources and manifests. Some devices use `WITH_GMS` to change the amount of space reserved for different partitions (see e.g. [here](https://github.com/LineageOS/android_device_motorola_eqs/blob/0b9b355598d3b34273647c0f4fe1fd6b8eb50b72/BoardConfig.mk#L37-L41) or [here](https://github.com/LineageOS/android_device_google_bonito/blob/bed5bcb421a8492b622ddf3b98a8c0e4b27b9473/BoardConfigLineage.mk#L36-L38)). If your build fails with e.g. errors in partition sizes, setting `WITH_GMS=true` may allow it to succeed
 - this will pick up the vendor blobs from `TheMuppets` because the dfault value for `INCLUDE_PROPRIETARY` is `true`
@@ -346,8 +346,50 @@ docker run \
     -v "/home/user/cache:/srv/ccache" \
     lineageos4microg/docker-lineage-cicd:pf-build-iodeOS
 ```
+### Build for a device _not_ officially supported by LineageOS
+- local manifest pointing to
+    - device and kernel sources, as they are not in the `LineageOS` repositories
+    - proprietary vendor blobs, as they are not in the `TheMuppets` repositories
+    - This example picks up everything needed to build the Sony Xperia devices based on the `Yoshino` platform (XZ1, Xperia XZ1 Compact and Xperia XZ Premium.), from the repos used to make unofficial LineageOS builds for these devices. At the time of writing (January 2025) Android 14 / `lineage-21.0` is the latest branch available in those repos
+```xml
 
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- kernel -->
+  <project name="whatawurst/android_kernel_sony_msm8998" path="kernel/sony/msm8998" remote="github" revision="lineage-21" />
 
+  <!-- device trees -->
+  <project name="whatawurst/android_device_sony_yoshino-common" path="device/sony/yoshino-common" remote="github" revision="lineage-21" />
+  <project name="whatawurst/android_device_sony_maple" path="device/sony/maple" remote="github" revision="lineage-21" />
+  <project name="whatawurst/android_device_sony_maple_dsds" path="device/sony/maple_dsds" remote="github" revision="lineage-21" />
+  <project name="whatawurst/android_device_sony_poplar" path="device/sony/poplar" remote="github" revision="lineage-21" />
+  <project name="whatawurst/android_device_sony_poplar_dsds" path="device/sony/poplar_dsds" remote="github" revision="lineage-21" />
+  <project name="whatawurst/android_device_sony_lilac" path="device/sony/lilac" remote="github" revision="lineage-21" />
+
+  <!-- binary blobs  -->
+  <project name="whatawurst/android_vendor_sony_maple" path="vendor/sony/maple" remote="github" revision="lineage-21" />
+  <project name="whatawurst/android_vendor_sony_maple_dsds" path="vendor/sony/maple_dsds" remote="github" revision="lineage-21" />
+  <project name="whatawurst/android_vendor_sony_poplar" path="vendor/sony/poplar" remote="github" revision="lineage-21" />
+  <project name="whatawurst/android_vendor_sony_poplar_dsds" path="vendor/sony/poplar_dsds" remote="github" revision="lineage-21" />
+  <project name="whatawurst/android_vendor_sony_lilac" path="vendor/sony/lilac" remote="github" revision="lineage-21" />
+  <project name="whatawurst/android_vendor_sony_yoshino-common" path="vendor/sony/yoshino-common" remote="github" revision="lineage-21" />
+
+</manifest>
+```
+- `INCLUDE_PROPRIETARY=false` - get the vendor blobs from the repos specified in the manifest
+- build for all variants of the devices, single-SIM and dual-SIM
+```sh
+docker run \
+    -e "BRANCH_NAME=lineage-21.0" \
+    -e "DEVICE_LIST=lilac,poplar,poplar_dsds,maple,maple_dsds" \
+    -e "WITH_GMS=true" \
+    -e "INCLUDE_PROPRIETARY=true" \
+    -v "/home/user/lineage:/srv/src" \
+    -v "/home/user/zips:/srv/zips" \
+    -v "/home/user/logs:/srv/logs" \
+    -v "/home/user/cache:/srv/ccache" \
+    lineageos4microg/docker-lineage-cicd
+```
 
 **_These examples are very old, and will be updated when time allows - see [Issue #729](https://github.com/lineageos4microg/docker-lineage-cicd/issues/729)_**
 
