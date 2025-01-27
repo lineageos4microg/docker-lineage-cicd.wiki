@@ -285,8 +285,8 @@ All these examples use the directory `/home/user/work` as the base directory for
 
 ### Build for an officially supported device
 
-LineageOS for microG
-- bran
+#### LineageOS for microG
+- building the `lineage-22.1` branch - see https://github.com/LineageOS/android/branches for possible options
 - `WITH_GMS=true` to include the makefiles and components from the `android_vendor_partner_gms` repository
 - local manifest pointing to the `android_vendor_partner_gms` repository
 ```xml
@@ -313,7 +313,7 @@ docker run \
 - to build for more than one device, add the device names, separated by commas, to the `DEVICE_LIST` line e.g.
 `    -e "DEVICE_LIST=pdx215,pdx234,pdx237" \`
 
-LineageOS
+#### LineageOS
 - as for LineageOS for microG except
 - `WITH_GMS=false`. This is not really needed in the command as it is the default value set in  `Dockerfile`
 - don't need the local manifest pointing to the `android_vendor_partner_gms` repository
@@ -329,6 +329,24 @@ docker run \
     -v "/home/user/cache:/srv/ccache" \
     lineageos4microg/docker-lineage-cicd
 ```
+
+#### IodéOS
+- as for LineageOS, but use the `:pf-build-iodeOS` tag
+- use the IodéOS branches (see https://gitlab.iode.tech/os/public/manifests/android/-/branches)
+- this example uses `/home/user/iode` for the `src` volume, but as noted above, any directory can be used
+- building with `WITH_GMS=false` (the default) is usually fine: `WITH_GMS` is not needed to pull in the microG, F-Droid and other components, as they are included in the IodéOS sources and manifests. Some devices use `WITH_GMS` to change the amount of space reserved for different partitions (see e.g. [here](https://github.com/LineageOS/android_device_motorola_eqs/blob/0b9b355598d3b34273647c0f4fe1fd6b8eb50b72/BoardConfig.mk#L37-L41) or [here](https://github.com/LineageOS/android_device_google_bonito/blob/bed5bcb421a8492b622ddf3b98a8c0e4b27b9473/BoardConfigLineage.mk#L36-L38)). If your build fails with e.g. errors in partition sizes, setting `WITH_GMS=true` may allow it to succeed
+- this will pick up the vendor blobs from `TheMuppets` because the dfault value for `INCLUDE_PROPRIETARY` is `true`
+```sh
+docker run \
+    -e "BRANCH_NAME=v5.8" \
+    -e "DEVICE_LIST=pdx215" \
+    -v "/home/user/iode:/srv/src" \
+    -v "/home/user/zips:/srv/zips" \
+    -v "/home/user/logs:/srv/logs" \
+    -v "/home/user/cache:/srv/ccache" \
+    lineageos4microg/docker-lineage-cicd:pf-build-iodeOS
+```
+
 
 
 **_These examples are very old, and will be updated when time allows - see [Issue #729](https://github.com/lineageos4microg/docker-lineage-cicd/issues/729)_**
