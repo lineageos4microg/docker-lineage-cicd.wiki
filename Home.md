@@ -335,7 +335,7 @@ docker run \
 - use the IodéOS branches (see https://gitlab.iode.tech/os/public/manifests/android/-/branches). `v5` is Android 14 / LineageOS 21.0. (At the time of writing _ January 2025 - that is the latest official branch of IodéOS)
 - this example uses `/home/user/iode` for the `src` volume, but as noted above, any directory can be used
 - building with `WITH_GMS=false` (the default) is usually fine: `WITH_GMS` is not needed to pull in the microG, F-Droid and other components, as they are included in the IodéOS sources and manifests. Some devices use `WITH_GMS` to change the amount of space reserved for different partitions (see e.g. [here](https://github.com/LineageOS/android_device_motorola_eqs/blob/0b9b355598d3b34273647c0f4fe1fd6b8eb50b72/BoardConfig.mk#L37-L41) or [here](https://github.com/LineageOS/android_device_google_bonito/blob/bed5bcb421a8492b622ddf3b98a8c0e4b27b9473/BoardConfigLineage.mk#L36-L38)). If your build fails with e.g. errors in partition sizes, setting `WITH_GMS=true` may allow it to succeed
-- this will pick up the vendor blobs from `TheMuppets` because the dfault value for `INCLUDE_PROPRIETARY` is `true`
+- this will pick up the vendor blobs from `TheMuppets` because the default value for `INCLUDE_PROPRIETARY` is `true`
 ```sh
 docker run \
     -e "BRANCH_NAME=v5.8" \
@@ -376,6 +376,10 @@ docker run \
 
 </manifest>
 ```
+
+#### LineageOS for microG
+
+- use `WITH_GMS=true` and the local manifest pointing to the `android_vendor_partner_gms` repository
 - `INCLUDE_PROPRIETARY=false` - get the vendor blobs from the repos specified in the manifest
 - build for all variants of the devices, single-SIM and dual-SIM
 ```sh
@@ -390,6 +394,44 @@ docker run \
     -v "/home/user/cache:/srv/ccache" \
     lineageos4microg/docker-lineage-cicd
 ```
+#### LineageOS
+- same local manifest for device and kernel sources and proprietary vendor blobs
+- as for official devices (`WITH_GMS=false`, ***no***local manifest pointing to the `android_vendor_partner_gms` repository)
+- `INCLUDE_PROPRIETARY=false` - get the vendor blobs from the repos specified in the manifest
+
+```sh
+docker run \
+    -e "BRANCH_NAME=lineage-21.0" \
+    -e "DEVICE_LIST=lilac,poplar,poplar_dsds,maple,maple_dsds" \
+    -e "WITH_GMS=false" \
+    -e "INCLUDE_PROPRIETARY=false" \
+    -v "/home/user/lineage:/srv/src" \
+    -v "/home/user/zips:/srv/zips" \
+    -v "/home/user/logs:/srv/logs" \
+    -v "/home/user/cache:/srv/ccache" \
+    lineageos4microg/docker-lineage-cicd
+```
+
+#### IodéOS
+- same local manifest for device and kernel sources and proprietary vendor blobs
+- as for official devices (`WITH_GMS=false`, ***no***local manifest pointing to the `android_vendor_partner_gms` repositor,yIodéOS branches, use the `:pf-build-iodeOS` tag)
+- `INCLUDE_PROPRIETARY=false` - get the vendor blobs from the repos specified in the manifest
+
+```sh
+docker run \
+    -e "BRANCH_NAME=lineage-21.0" \
+    -e "DEVICE_LIST=lilac,poplar,poplar_dsds,maple,maple_dsds" \
+    -e "WITH_GMS=false" \
+    -e "INCLUDE_PROPRIETARY=false" \
+    -v "/home/user/lineage:/srv/src" \
+    -v "/home/user/zips:/srv/zips" \
+    -v "/home/user/logs:/srv/logs" \
+    -v "/home/user/cache:/srv/ccache" \
+    lineageos4microg/docker-lineage-cicd:pf-build-iodeOS
+```
+
+
+
 
 **_These examples are very old, and will be updated when time allows - see [Issue #729](https://github.com/lineageos4microg/docker-lineage-cicd/issues/729)_**
 
