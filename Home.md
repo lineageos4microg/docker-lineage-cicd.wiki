@@ -40,7 +40,7 @@ Docker will produce the following files in the `zips` directory:
   - if the `ZIP_UP_IMAGES` environment variable is set `true`, these images will be zipped up into an `-images.zip` file e.g. `lineage-20.0-20230702-microG-<device-name>-images.zip`
   - else, if the `MAKE_IMG_ZIP_FILE` environment variable is set `true` the images are zipped into a flashable `...-img.zip` file (e.g. `lineage-20.0-20230702-microG-<device-name>-img.zip`) which can be installed using `fastboot flash` or `fastboot update`
 
-Docker can build the following ROMs (See Examples section for more details)
+Docker can build the following ROMs (See [Examples](#examples) for more details)
 - LineageOS for microG: set `WITH_GMS=true` and use a local manifest pointing to the `android_vendor_partner_gms` repository
 - 'Plain' LineageOS: set `WITH_GMS=false`
 - [IodéOS](https://iode.tech/) use the Docker image with the tag `:pf-build-iodeOS`
@@ -277,7 +277,39 @@ When `LOCAL_MIRROR` is `true`:
 
  * `/srv/mirror`, for the LineageOS mirror
 
+These volumes do not need to be in the same directory tree: you specify the directories that Docker will use for these volumes in the `docker run ...` command.
+
 ## Examples
+
+All these examples use the directory `/home/user/work` as the base directory for the volumes. Amend the commands as required to fit your working setup.
+
+### Build LineageOS for microG for an officially supported device
+- `WITH_GMS=true` to include the makefiles and components from the `android_vendor_partner_gms` repo
+- local manifest pointing to the `android_vendor_partner_gms` repository
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <project path="vendor/partner_gms" name="lineageos4microg/android_vendor_partner_gms" remote="github" revision="master" />
+</manifest>
+```
+- `INCLUDE_PROPRIETARY=true` to use the proprietary vendor blobs from [`TheMuppets` GitHub repos](https://github.com/TheMuppets/manifests)
+- Sony Xperia 1 III codename: pdx215
+
+```sh
+docker run \
+    -e "BRANCH_NAME=lineage-22.1" \
+    -e "DEVICE_LIST=pdx215" \
+    -e "WITH_GMS=true" \
+    -v "/home/user/lineage:/srv/src" \
+    -v "/home/user/zips:/srv/zips" \
+    -v "/home/user/logs:/srv/logs" \
+    -v "/home/user/cache:/srv/ccache" \
+    lineageos4microg/docker-lineage-cicd
+```
+- to build for more than one device, add the device names, separated by commas, to the `DEVICE_LIST` line e.g.
+`    -e "DEVICE_LIST=pdx215,pdx234,pdx237" \`
+
+
 
 **_These examples are very old, and will be updated when time allows - see [Issue #729](https://github.com/lineageos4microg/docker-lineage-cicd/issues/729)_**
 
