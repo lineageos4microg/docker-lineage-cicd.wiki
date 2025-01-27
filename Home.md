@@ -98,16 +98,22 @@ And when starting the build, set the `CUSTOM_PACKAGES` variable to a list of app
 
 #### Signature spoofing
 
-**_This information is out-of-date now that upstream LineageOS allows signature spoofing. It will be update when time allows - see [this issue](https://github.com/lineageos4microg/docker-lineage-cicd/issues/730)_**
+Please read [this post in the microG `GmsCore`](https://github.com/microg/GmsCore/wiki/Signature-Spoofing) wiki for an explanation of Signature spoofing. Until February 2025, official LineageOS ROMs did not support signature spoofing. Before then LineageOS had refused requests to support sgnature spoofing, [because]( https://review.lineageos.org/q/topic:%22microg-eval%22)
 
+> it isn't our place to lie about security features.
 
-For LineageOS versions 18.1, 19.1, 20.0 and 21.0, built-in support for
-signature spoofing has been added. This specifically only allows microG to
-spoof its signature; no other apps are allowed to do so. If this is fine, the
-`SIGNATURE_SPOOFING` environment variable may be left unset (defaulting to
-`no`).
+For LineageOS for microG to work, we had to patch the LineageOS source code to allow microG GmsCore to spoof the existence of the official Play Services to applications calling Google APIs. The `SIGNATURE_SPOOFING` environment variable was used when building our ROMs, so the correct patches could be appliead to the LineageOS sources.
 
-If not, two custom [signature spoofing patches](https://github.com/microg/GmsCore/wiki/Signature-Spoofing) are
+In February 2025  LineageOS added support for signature spoofing in LineageOS versions 18.1, 19.1, 20.0 and 21.0. This specifically only allows microG to
+spoof its signature; no other apps are allowed to do so. This 'restricted' signature spoofing is enough for LineageOS for microG builds to work, so we did not create patches for the lineage-22.1, and the patches for earlier versions are not used, not maintained, and - since Google made changes to the signature checking code in December 2024 - will probably no longer work.
+
+If anyone wanted to try to use the patches, the following information, now out of date, may be useful
+
+-------------------------------
+
+_Outdated information_
+
+Two custom [signature spoofing patches](https://github.com/microg/GmsCore/wiki/Signature-Spoofing) are
 provided:
  * "Original" [patches](https://github.com/lineageos4microg/docker-lineage-cicd/tree/master/src/signature_spoofing_patches)
  * Restricted patches
@@ -134,6 +140,11 @@ FAKE_SIGNATURE permission must be included in the build as system apps
 These patches are currently disabled for LineageOS 21 entirely. If you have an
 use case which requires the use of custom patches on 21,
 [please open an issue](https://github.com/lineageos4microg/docker-lineage-cicd/issues).
+
+_End of outdated information_
+
+-------------------------------
+
 
 #### Proprietary files
 
@@ -195,7 +206,6 @@ The `ZIP_UP_IMAGES` and `MAKE_IMG_ZIP_FILE` variables control how the `.img` fil
 - by default, the `img` files are copied - unzipped - to the `zips` directory
 - if `ZIP_UP_IMAGES` is set `true`, the images are zipped and the resulting `...images.zip` is copied to the `zips` directory
 - if `MAKE_IMG_ZIP_FILE` is set `true`, a flashsable `...-img.zip` file is created, which can be installed using `fastboot flash` or `fastboot update`
-
 
 #### Other settings
 
