@@ -221,20 +221,13 @@ Other useful settings are:
     ccache
  * `RELEASE_TYPE (UNOFFICIAL)`: change the release type of your builds
  * `BUILD_TYPE (userdebug)`: type of your builds, see [Android docs](https://source.android.com/docs/setup/build/building#choose-a-target)
- * `BUILD_OVERLAY (false)`: normally each build is done on the source tree, then
-    the tree is cleaned with `mka clean`. If you want to be sure that each build
-    is isolated from the others, set `BUILD_OVERLAY` to `true` (longer build
-    time). Requires `--cap-add=SYS_ADMIN`.
- * `LOCAL_MIRROR (false)`: change this to `true` if you want to create a local
-    mirror of the LineageOS source (> 200 GB)
- * `CRONTAB_TIME (now)`: instead of building immediately and exit, build at the
-    specified time (uses standard cron format)
+ * `BUILD_OVERLAY (false)`: normally each build is done on the source tree, then the tree is cleaned with `mka clean`. If you want to be sure that each build is isolated from the others, set `BUILD_OVERLAY` to `true` (longer build time). Requires `--cap-add=SYS_ADMIN`. (As the time of writing 27 January 2025) this setting does not work: setting `BUILD_OVERLAY=true` will cause the build to fail with an error message
+ * `LOCAL_MIRROR (false)`: change this to `true` if you want to create a local mirror of the LineageOS source (> 200 GB)
+ * `CRONTAB_TIME (now)`: instead of building immediately and exit, build at the specified time (uses standard cron format)
  * `ZIP_SUBDIR (true)`: Move the resulting zips to $ZIP_DIR/$codename instead of $ZIP_DIR/
  * `PARALLEL_JOBS`: Limit the number of parallel jobs to run (`-j` for `repo sync` and `mka`).
-   By default, the build system should match the number of parallel jobs to the number of cpu
-   cores on your machine. Reducing this number can help keeping it responsive for other tasks.
- * `RETRY_FETCHES`: Set the number of retries for the fetch during `repo sync`. By default, this value is unset (default `repo sync` retry behavior).
-   Positive values greater than 0 are allowed.
+   By default, the build system should match the number of parallel jobs to the number of cpu cores on your machine. Reducing this number can help keeping it responsive for other tasks.
+ * `RETRY_FETCHES`: Set the number of retries for the fetch during `repo sync`. By default, this value is unset (default `repo sync` retry behavior). Positive values greater than 0 are allowed.
 
 The full list of settings, including the less interesting ones not mentioned in this guide, can be found in the [Dockerfile](https://github.com/lineageos4microg/docker-lineage-cicd/blob/master/Dockerfile).
 
