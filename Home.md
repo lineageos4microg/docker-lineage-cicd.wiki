@@ -40,6 +40,10 @@ Docker will produce the following files in the `zips` directory:
   - if the `ZIP_UP_IMAGES` environment variable is set `true`, these images will be zipped up into an `-images.zip` file e.g. `lineage-20.0-20230702-microG-<device-name>-images.zip`
   - else, if the `MAKE_IMG_ZIP_FILE` environment variable is set `true` the images are zipped into a flashable `...-img.zip` file (e.g. `lineage-20.0-20230702-microG-<device-name>-img.zip`) which can be installed using `fastboot flash` or `fastboot update`
 
+Docker can build the following ROMs (See Examples section for more details)
+- LineageOS for microG: set `WITH_GMS=true` and use a local manifest pointing to the `android_vendor_partner_gms` repository
+- 'Plain' LineageOS: set `WITH_GMS=false`
+- [IodéOS](https://iode.tech/) use the Docker image with the tag `:pf-build-iodeOS`
 
 ## How can I build LineageOS?
 
