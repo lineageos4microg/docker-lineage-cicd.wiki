@@ -312,7 +312,10 @@ docker run \
 - as for LineageOS, but use the `:pf-build-iodeOS` tag
 - use the IodéOS branches (see https://gitlab.iode.tech/os/public/manifests/android/-/branches). `v5` is Android 14 / LineageOS 21.0. (At the time of writing - January 2025 - that is the latest official branch of IodéOS)
 - this example uses `/home/user/iode` for the `src` volume, but as noted above, any directory can be used
-- building with `WITH_GMS=false` (the default) is usually fine: `WITH_GMS` is not needed to pull in the microG, F-Droid and other components, as they are included in the IodéOS sources and manifests. Some devices use `WITH_GMS` to change the amount of space reserved for different partitions (see e.g. [here](https://github.com/LineageOS/android_device_motorola_eqs/blob/0b9b355598d3b34273647c0f4fe1fd6b8eb50b72/BoardConfig.mk#L37-L41) or [here](https://github.com/LineageOS/android_device_google_bonito/blob/bed5bcb421a8492b622ddf3b98a8c0e4b27b9473/BoardConfigLineage.mk#L36-L38)). If your build fails with e.g. errors in partition sizes, setting `WITH_GMS=true` may allow it to succeed
+- building with `WITH_GMS=false` (the default) is usually fine: `WITH_GMS` is not needed to pull in the microG, F-Droid and other components, as they are included in the IodéOS sources and manifests. Some devices use `WITH_GMS` to change the amount of space reserved for different partitions (see e.g. [here](https://github.com/LineageOS/android_device_motorola_eqs/blob/0b9b355598d3b34273647c0f4fe1fd6b8eb50b72/BoardConfig.mk#L37-L41) or [here](https://github.com/LineageOS/android_device_google_bonito/blob/bed5bcb421a8492b622ddf3b98a8c0e4b27b9473/BoardConfigLineage.mk#L36-L38)). If your build fails with e.g. errors in partition sizes, setting `WITH_GMS=true` may allow it to succeed. An alternative approach to fixing such errors is to set values explicitly. These can be configured for e.g.`BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE, BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE, BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE` by setting environment variables (` -e ...` lines in the `docker run ...` command) which will override values set in makefiles. e.g
+```
+    -e "BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE=94371840" \
+```
 - this will pick up the vendor blobs from `TheMuppets` because the default value for `INCLUDE_PROPRIETARY` is `true`
 ```sh
 docker run \
