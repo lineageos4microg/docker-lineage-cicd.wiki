@@ -145,17 +145,23 @@ _End of outdated information_
 
 -------------------------------
 
-
 #### Proprietary files
 
-Some proprietary files are needed to create a LineageOS build, but they're not included in the LineageOS repo for legal reasons. You can obtain these blobs in three ways:
+Some proprietary binary files are needed to create a LineageOS build: these are components that
+- are not open source, so cannot be built from source for our builds
+- are device-specific: they are often low-level libraries  drivers for hardware components
+- have to be extracted from the device-specific software and firmware shipped by the manufacturer
+- are often referred to as 'blobs'
 
- * by [pulling them from a running LineageOS](https://wiki.lineageos.org/devices/bacon/build#extract-proprietary-blobs)
- * by [extracting them from a LineageOS ZIP](https://wiki.lineageos.org/extracting_blobs_from_zips.html)
- * by downloading them from TheMuppets [GitHub](https://github.com/TheMuppets/manifests) and
-   [GitLab](https://gitlab.com/the-muppets/manifest) repositories (unofficial)
+The extraction process is complicated and error prone. The easiest way to include them in builds of devices that are - or have been - officially supported ny LineageOS, is to use the versions which are stored in  TheMuppets [GitHub](https://github.com/TheMuppets/manifests) and [GitLab](https://gitlab.com/the-muppets/manifest) repositories. These repositories are used in our builds and in official LineageOS builds, but are not included in the LineageOS repo for legal reasons.
 
-The third way is the easiest one and is enabled by default; if you're OK with that just move on, otherwise set `INCLUDE_PROPRIETARY (true)` to `false` and manually provide the blobs (not explained in this guide).
+Using `TheMuppets` repos is easy, and is enabled by default: the `INCLUDE_PROPRIETARY` variable is [set 'true' in the Dockerfile](https://github.com/lineageos4microg/docker-lineage-cicd/blob/3ede8974b67a23e849c0ea2f76a0e7721711b743/Dockerfile#L57-L59)
+
+If you want to try extracting them yourself - perhaps to build for a device not supported by LineageOS - then LineageOS provide documentation on
+ * [pulling them from a running LineageOS](https://wiki.lineageos.org/devices/bacon/build#extract-proprietary-blobs)
+ * [extracting them from a LineageOS ZIP](https://wiki.lineageos.org/extracting_blobs_from_zips.html)
+
+If you don't want or need to use `TheMuppets` repositories, set `INCLUDE_PROPRIETARY`  to `false` and provide a manifest pointing to a repository containing the blobs you will use instead (see [Examples](#examples)).
 
 #### Over the Air updates
 
