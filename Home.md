@@ -410,3 +410,9 @@ docker run \
     -v "/home/user/cache:/srv/ccache" \
     lineageos4microg/docker-lineage-cicd:pf-build-iodeOS
 ```
+
+## Handling build problems
+
+See also  [ `Build errors, fixes and work arounds' in my personal project wiki ](https://codeberg.org/petefoths-projects/unofficial-l4m-builds/wiki/Build-errors%2C-fixes-and-work-arounds)
+
+### Build `killed` with 'out of memory errors
