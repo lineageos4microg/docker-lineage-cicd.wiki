@@ -104,9 +104,11 @@ Please read [this post in the microG `GmsCore` wiki](https://github.com/microg/G
 
 For LineageOS for microG to work, we had to patch the LineageOS source code to allow microG GmsCore to spoof the existence of the official Play Services to applications calling Google APIs. The `SIGNATURE_SPOOFING` environment variable was used when building our ROMs, so that the correct patches could be applied to the LineageOS sources.
 
-In February 2025, LineageOS [added support for signature spoofing in LineageOS versions 18.1, 19.1, 20.0 and 21.0](https://review.lineageos.org/q/topic:%22microg-eval%22). This support  only allows microG to spoof its signature; no other apps are allowed to do so. This 'restricted' signature spoofing is enough for LineageOS for microG builds to work, so we did not create patches for the lineage-22.1, and the patches for earlier versions are not used, not maintained, and - since Google made changes to the signature checking code in December 2024 - will probably no longer work.
+In February 2025, LineageOS [added support for signature spoofing in LineageOS versions 18.1, 19.1, 20.0 and 21.0](https://review.lineageos.org/q/topic:%22microg-eval%22). This support  only allows microG to spoof its signature; no other apps are allowed to do so. This 'restricted' signature spoofing is enough for LineageOS for microG builds to work, so we did not create patches for the lineage-22.1 branch, and the patches for the 18.1, 19.1, 20.0 versions are not used, not maintained, and - since Google made changes to the signature checking code in December 2024 - will probably no longer work.
 
-If anyone wanted to try to use the patches, the following information, now out of date, may be useful:
+LineageOS did not make any changes in the 17.1 branch to add support for signature spoofing, so to make a 17.1 build, you will need to apply the changes to AndroidManifest and strings.xml from [the Android Q LOS 17.1 branch-specific patch](https://github.com/lineageos4microg/docker-lineage-cicd/blob/35b7190bda4f2988845f09e028d266a23fd8b559/src/signature_spoofing_patches/android_frameworks_base-Q.patch). You do not need to apply the other changes in that patch
+
+If anyone wanted to try to use the other patches, the following information, now out of date, may be useful:
 
 -------------------------------
 
