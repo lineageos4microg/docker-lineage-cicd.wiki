@@ -417,7 +417,7 @@ docker run \
 
 See also  [ `Build errors, fixes and work arounds' in my personal project wiki ](https://codeberg.org/petefoths-projects/unofficial-l4m-builds/wiki/Build-errors%2C-fixes-and-work-arounds)
 
-### Builds requiring `WITH_GMS=true`
+### iodéOS builds requiring `WITH_GMS=true`
 * The following builds will fail if `WITH_GMS=true` is not set because their partition scheme will not have enough space to account for the iodé additions:
   * `bonito` - Google Pixel 3a XL
   * `crosshatch` - Google Pixel 3 XL 
