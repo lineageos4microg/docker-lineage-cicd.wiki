@@ -420,7 +420,7 @@ See also  [ `Build errors, fixes and work arounds' in my personal project wiki ]
 ### Builds requiring `WITH_GMS=true`
 * The following builds will fail if `WITH_GMS=true` is not set because their partition scheme will not have enough space to account for the iodé additions:
   * `bonito` (Google Pixel 3a XL)
-  * `crosshatch` (Google Pixel 3) 
+  * `crosshatch` (Google Pixel 3 XL) 
   * `sargo` (Google Pixel 3a)
   * `sunfish` (google Pixel 4a)
 
