@@ -66,7 +66,7 @@ The two fundamental settings are:
 
 Running a build with only these two set will create a ZIP file almost identical to the LineageOS official builds, just signed with the test keys.
 
-When multiple branches are selected, use `DEVICE_LIST_<BRANCH_NAME>` to specify the list of devices for each specific branch (see [the examples](#examples)).
+Earlier versions of the Docker image allowed building multiple branches in a single call to `docker run`, using `DEVICE_LIST_<BRANCH_NAME>` to specify the list of devices for each specific branch. This functionality added unnecessary complexity, and  is no longer supported: if you need to build multiple branches, call `docker run` once for each branch.
 
 #### GMS / microG
 
