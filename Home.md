@@ -146,6 +146,12 @@ _End of outdated information_
 
 -------------------------------
 
+#### Improving Play Integrity performance
+
+To help improve the Play Integrity performance of our ROMs, we have chosen to apply the patch from [here](https://git.disroot.org/flame-0/android_vendor_extra/src/branch/main/patches/system_core/0001-Pass-SafetyNet.patch) in `system/core`. Builds made with this patch allow at least some apps - including the Nationwide UK Banking app - to run, when they would not run in builds without the patch. See [issue #784](https://github.com/lineageos4microg/docker-lineage-cicd/issues/784) for more information.
+
+If you wish to build ***without*** this patch, then build with the `APPLY_PI_PATCH` environment variable set to `false`.
+
 #### Proprietary files
 
 Some proprietary binary files are needed to create a LineageOS build: these are components that
@@ -204,6 +210,7 @@ ENV CALL_BREAKFAST true
 ENV CALL_MKA true
 ENV ZIP_UP_IMAGES false
 ENV MAKE_IMG_ZIP_FILE false
+ENV APPLY_PI_PATCH true
 ```
 
 To `switch` an operation, change the default value of the the variable in a `-e clause` in the `docker run` command e.g.
