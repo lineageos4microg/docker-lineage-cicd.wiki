@@ -96,6 +96,48 @@ Include the repo with another manifest file like this:
 
 And when starting the build, set the `CUSTOM_PACKAGES` variable to a list of app names (defined by `LOCAL_MODULE` in `Android.mk`) separated by spaces.
 
+#### Applying patches 
+
+I you need to apply patches to source code (e.g. because changes are needed which have not been merged to the repo or branch specifide in the build manifest), the you can apply these in one of the userscripts  (i.e. either `before.sh` or `pre-build.sh`. The project uses `before.sh`).
+
+The following example code shows how to 
+- revert existing commits in project repos
+- fetch and cherry-pick commits from other branches 
+- apply a patch file
+
+```shell
+#!/bin/sh
+# do we need the `yoshino-common` patches?
+if [ -d "device/sony/yoshino-common" ]; then
+    echo "applying Yoshinopatches"
+    cd hardware/interfaces
+    echo "reverting commit 7ad5797272c40c2b83b0df5a57a0f248a210091b in hardware/interfaces"
+    git revert 7ad5797272c40c2b83b0df5a57a0f248a210091b
+    cd ../..
+
+    cd kernel/configs/
+    echo "reverting commit 3610907a2b8fd449665d30b09085234e5eb04dd9 in kernel/configs"
+    git revert 3610907a2b8fd449665d30b09085234e5eb04dd9
+    cd ../..
+
+    cd device/sony/yoshino-common
+    echo "cherry-picking commit from /aomsin2526/android_device_sony_yoshino-common"
+    git fetch "https://github.com/aomsin2526/android_device_sony_yoshino-common" lineage-21-qpr3 && git cherry-pick 5cacc64423de10497e3463b0032b0525c2dd3d19
+    cd ../../..
+fi
+
+echo "applying PI patch in system/core"
+cd system/core
+git reset --hard
+wget  https://git.disroot.org/flame-0/android_vendor_extra/raw/branch/main/patches/system_core/0001-Pass-SafetyNet.patch
+git apply 0001-Pass-SafetyNet.patch
+cd ../../
+```
+
+That code is pretty much what the project uses to make our 'unofficial' builds for Sony Yoshino devices, although the final section - applying the PlayIntegrity patch - is no longer needed, as that patch [is now applied by the Docker image](https://github.com/lineageos4microg/docker-lineage-cicd/commit/5b6b1ef04b11fcc13fc7657543bc4fcf01f4381c) (unless disabled[ using the `APPLY_PI_PATCH` environment variable](https://github.com/lineageos4microg/docker-lineage-cicd/commit/af229b008946554ec1128cb4b8806879597ca978))
+
+You may wish / need to use `git reset --hard` and `git clean` - either in your `before.sh` / pre-build.sh`, or in a `post-build.sh` - to ensure that the source tree is in a 'known \ good' state before applying your patch or after cmpeting your build
+
 #### Signature spoofing
 
 Please read [this post in the microG `GmsCore` wiki](https://github.com/microg/GmsCore/wiki/Signature-Spoofing) for an explanation of Signature spoofing. Until February 2025, official LineageOS ROMs did not support signature spoofing. Before then LineageOS had refused requests to support sgnature spoofing, [because]( https://review.lineageos.org/q/topic:%22microg-eval%22)
