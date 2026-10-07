@@ -275,7 +275,11 @@ Other useful settings are:
  * `LOCAL_MIRROR (false)`: change this to `true` if you want to create a local mirror of the LineageOS source (> 200 GB)
  * `CRONTAB_TIME (now)`: instead of building immediately and exit, build at the specified time (uses standard cron format)
  * `ZIP_SUBDIR (true)`: Move the resulting zips to $ZIP_DIR/$codename instead of $ZIP_DIR/
- * `PARALLEL_JOBS`: Limit the number of parallel jobs to run (`-j` for `repo sync` and `mka`).
+ * `SYNC_JOBS`: Limit the number of parallel jobs to run (`-j` for `repo sync`).
+   Some git forges have imposed 'throttling' to counter web scraping bots. This setting can be used to get around those restrictions by reducing the number of simultaneous calls to `git fetch`
+* `MKA_JOBS` : Limit the number of parallel jobs to run (`-j` for `mka`)
+   By default, the build system should match the number of parallel jobs to the number of cpu cores on your machine. Reducing this number can help to keep it responsive for other tasks.
+ * (Deprecated `PARALLEL_JOBS`: Limit the number of parallel jobs to run (`-j` for `repo sync` and `mka`)). This will continue to work, but better to use the separate `SYNC_JOBS` & `MKA_JOBS` variables.
    By default, the build system should match the number of parallel jobs to the number of cpu cores on your machine. Reducing this number can help keeping it responsive for other tasks.
  * `RETRY_FETCHES`: Set the number of retries for the fetch during `repo sync`. By default, this value is unset (default `repo sync` retry behavior). Positive values greater than 0 are allowed.
 
