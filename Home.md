@@ -228,6 +228,35 @@ One implementation is [LineageOTA](https://github.com/julianxhokaxhiu/LineageOTA
 
 If you don't setup a OTA server you won't be able to update the device from the updater app (but you can still update it manually with the recovery of course).
 
+(Added in October 2026)
+
+As part of the new 2026 LineageOS Updater, several additional strings needed to be accounted for.
+
+Here is the updated guidance for setting `ENV` variables in the `docker run` command to use `OTA` updates (with examples used by LineageOS for microG):
+
+* `OTA_URL`
+  * *example:* `-e "OTA_URL=https://download.lineage.microg.org/api" \`
+* `OTA_DOWNLOADS_URL`
+  * *optional:* if empty, will use upstream `URL`
+  * *example:* `-e "OTA_DOWNLOADS_URL=https://download.lineage.microg.org/{device}" \`
+  * *note:* `{device}` is replaced by `$codename` in `new_build.sh`
+* `OTA_REPORT_ISSUE_URL`
+  * *optional:* if empty, will use upstream `URL`
+  * *example:* `-e "OTA_REPORT_ISSUE_URL=https://github.com/lineageos4microg/l4m-wiki/wiki/Troubleshooting-and-Support#issue-reporting--tracking" \`
+* `OTA_CHANGELOG_URL`
+  * *optional:* if empty, will use upstream `URL`
+  * *example:* N/A since LineageOS for microG just uses LineageOS changelogs).
+* `BRAND_NAME`
+  * *note:* will display in the Updater under various scenarios such as viewing an available update online.
+  * *note:* Pre-configured to `LineageOS for microG`.
+  * *example (iodéOS):* `-e "BRAND_NAME=iodéOS" \`
+* `BRAND_NAME_SHORT`
+  * *note:* This is only needed due to bug in the new Updater: a shorter name is needed to not overflow the Updater header. Note that some languages already have an overflow issue in LineageOS such as French due to the longer translation strings, so we expect this bug may be resolved and we could then consider removing this variable.
+  * *note:* Pre-configured to `LineageOS`.
+  * *example (iodéOS):* `-e "BRAND_NAME_SHORT=iodéOS" \`
+
+***TL;DR*** for LineageOS for microG builds: We only need to add `OTA_DOWNLOADS_URL` and `OTA_REPORT_ISSUE_URL` to our run scripts.
+
 #### Signing
 
 By default, builds are signed with the Android test keys. If you want to sign your builds with your own keys (**highly recommended**):
