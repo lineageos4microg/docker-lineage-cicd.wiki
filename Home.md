@@ -80,6 +80,9 @@ To include microG (or possibly the actual Google Mobile Services) in your build,
     <project path="vendor/partner_gms" name="lineageos4microg/android_vendor_partner_gms" remote="github" revision="master" />
 </manifest>
 ```
+There are two branches that you can use.
+- [Use the `for-older-versions` branch](https://github.com/lineageos4microg/android_vendor_partner_gms/tree/for-older-versions) when building the `lineage-18.1` or earlier branches, if you need the 'unattended updates' functionality in F-Droid.
+- [Use the default `master` branch](https://github.com/lineageos4microg/android_vendor_partner_gms/tree/for-older-versions) when building the `lineage-19.1` or more recent branches. You can also use the `master` branch for the `lineage-18.1` or earlier branches if you ***don't*** need the 'unattended updates' functionality in F-Droid. 
 
 #### Additional custom apps
 
